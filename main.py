@@ -48,12 +48,51 @@ def insertion_sort(data):
     return s, c, data
 
 def compare_algorithms(data):
-    pass
+    bubble_data = data.copy()
+    selection_data = data.copy()
+    insertion_data = data.copy()
 
-def display_results():
-    pass
+    bubble_swaps, bubble_comparisons, bubble_sorted = bubble_sort(bubble_data)
+    selection_swaps, selection_comparisons, selection_sorted = selection_sort(selection_data)
+    insertion_swaps, insertion_comparisons, insertion_sorted = insertion_sort(insertion_data)
 
+    results = {
+        "Bubble Sort": {
+            "Swaps": bubble_swaps,
+            "Comparisons": bubble_comparisons,
+            "Sorted Data": bubble_sorted
+        },
+        "Selection Sort": {
+            "Swaps": selection_swaps,
+            "Comparisons": selection_comparisons,
+            "Sorted Data": selection_sorted
+        },
+        "Insertion Sort": {
+            "Swaps": insertion_swaps,
+            "Comparisons": insertion_comparisons,
+            "Sorted Data": insertion_sorted
+        }
+    }
 
+    return results
+
+def display_results(results):
+    for algorithm, metrics in results.items():
+        print(f"{algorithm}:")
+        print(f"  Swaps:        {metrics['Swaps']}")
+        print(f"  Comparisons:  {metrics['Comparisons']}")
+        print(f"  Sorted Data:  {metrics['Sorted Data']}")
+        print()
 
 def main():
-    pass
+    size = int(input("Enter the size of the data to sort: "))
+    data = generate_data(size)
+    data = [1, 2, 5, 4, 3, 6, 7, 8]
+    print(f"Generated Data: {data}\n")
+
+    results = compare_algorithms(data)
+    display_results(results)
+
+
+if __name__ == "__main__":
+    main()
