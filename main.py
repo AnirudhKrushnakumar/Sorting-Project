@@ -87,7 +87,7 @@ def display_results(results):
 def main():
     size = int(input("Enter the size of the data to sort: "))
     data = generate_data(size)
-    data = [1, 2, 5, 4, 3, 6, 7, 8]
+    # data = [1, 2, 5, 4, 3, 6, 7, 8]
     print(f"Generated Data: {data}\n")
 
     results = compare_algorithms(data)
