@@ -1,4 +1,5 @@
 import random
+from graph import plot_trial
 
 def generate_data(size):
     data = [random.randint(1, 100) for _ in range(size)]
@@ -92,6 +93,9 @@ def main():
 
     results = compare_algorithms(data)
     display_results(results)
+
+    print("Opening graph...")
+    plot_trial()
 
 
 if __name__ == "__main__":
